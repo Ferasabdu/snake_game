@@ -7,7 +7,7 @@ curses.curs_set(0)
 screen_height, screen_width = screen.getmaxyx()
 window = curses.newwin(screen_height, screen_width, 0, 0)
 window.keypad(1)
-window.timeout(100)
+window.timeout(200)
 snake_x = screen_width // 4
 snake_y = screen_height // 2
 snake = [
@@ -18,6 +18,7 @@ food = [screen_height // 2, screen_width // 2]
 window.addch(food[0], food[1], curses.ACS_PI)
 key = curses.KEY_RIGHT
 while True:
+    window.nodelay(1)
     next_key = window.getch()
     key = key if next_key == -1 else next_key
     if snake[0][0] in [0, screen_height] or snake[0][1] in [0, screen_width] or snake[0] in snake[1:]:
